@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo Marchi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+:root{
+  --ocean:#2D9CDB;
+  --ocean-deep:#0A2540;
+  --ocean-mid:#1A6FA8;
+  --ocean-pale:#E8F4FD;
+  --orange:#F97316;
+  --orange-deep:#C2520A;
+  --orange-pale:#FEF0E7;
+  --white:#FFFFFF;
+  --bg:#F8FAFC;
+  --text:#0A2540;
+  --muted:#64748B;
+  --border:#E2E8F0;
+  --wa:#25D366;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,h3,.clash{font-family:'Clash Display',var(--font-sans),'Plus Jakarta Sans',sans-serif}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-mini svg{width:44px;height:22px}
+.logo-word{font-family:'Clash Display','Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.3px}
+.logo-word .todo{color:var(--ocean)}
+.logo-word .marchi{color:var(--orange)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nav-link{font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:20px;transition:all .2s}
+.nav-link:hover{color:var(--ocean);background:var(--ocean-pale)}
+.nav-cta{background:var(--orange);color:#fff;font-size:12px;font-weight:600;padding:7px 18px;border-radius:20px;border:none;cursor:pointer;font-family:inherit;transition:all .2s}
+.nav-cta:hover{background:var(--orange-deep);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--ocean-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(45,156,219,0.18) 0%,transparent 70%)}
+.hero-zones{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px;animation:fadeUp .6s ease both}
+.zone-pill{font-size:10px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,0.45);padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05)}
+.zone-pill.main{color:var(--orange);border-color:rgba(249,115,22,0.4);background:rgba(249,115,22,0.08)}
+.hero h1{font-size:clamp(40px,7vw,72px);font-weight:700;color:#fff;text-align:center;line-height:1.05;letter-spacing:-1.5px;margin-bottom:18px;animation:fadeUp .6s ease .1s both}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:16px;font-weight:400;color:rgba(255,255,255,.5);text-align:center;margin-bottom:40px;line-height:1.7;max-width:400px;animation:fadeUp .6s ease .2s both}
+.hero-search{width:100%;max-width:440px;background:#fff;border-radius:40px;padding:6px 6px 6px 20px;display:flex;align-items:center;gap:10px;animation:fadeUp .6s ease .3s both;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hero-search input{border:none;outline:none;font-family:inherit;font-size:14px;color:var(--text);background:transparent;flex:1}
+.hero-search input::placeholder{color:#aaa}
+.search-btn{background:var(--orange);color:#fff;border:none;border-radius:30px;padding:9px 20px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s}
+.search-btn:hover{background:var(--orange-deep)}
+.hero-wave{position:absolute;bottom:0;left:0;right:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* PROMOS SECTION */
+.promos-section{padding:64px 40px;background:#fff}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.section-title{font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--text);letter-spacing:-0.5px;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--muted);margin-bottom:36px;line-height:1.6}
+.promos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.promo-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:#fff;transition:all .25s;cursor:pointer}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(249,115,22,.12)}
+.promo-img{height:160px;position:relative;overflow:hidden;background:var(--ocean-pale);display:flex;align-items:center;justify-content:center;font-size:52px}
+.promo-img img{width:100%;height:100%;object-fit:cover}
+.promo-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.3px}
+.promo-exp{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:rgba(255,255,255,.85);font-size:9px;font-weight:500;padding:3px 8px;border-radius:10px}
+.promo-body{padding:14px}
+.promo-biz{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.promo-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3}
+.promo-desc{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.promo-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.promo-price{display:flex;flex-direction:column}
+.promo-discount{font-size:20px;font-weight:800;color:var(--orange);line-height:1}
+.promo-original{font-size:10px;color:var(--muted);text-decoration:line-through}
+.promo-wa{background:var(--wa);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .2s;white-space:nowrap}
+.promo-wa:hover{background:#1da851}
+
+/* RUBROS */
+.rubros-section{padding:64px 40px;background:var(--bg)}
+.rubros-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-width:900px}
+.rubro-card{background:#fff;border-radius:var(--radius);padding:18px 10px;text-align:center;cursor:pointer;transition:all .2s;border:1.5px solid var(--border);text-decoration:none;display:block}
+.rubro-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,.1)}
+.rubro-card:hover .ri{transform:scale(1.1)}
+.ri{font-size:26px;margin-bottom:6px;display:block;transition:transform .2s}
+.rn{font-size:11px;font-weight:600;color:var(--text)}
+.rc{font-size:9px;color:var(--muted);margin-top:2px}
+
+/* NEGOCIOS */
+.negocios-section{padding:64px 40px;background:#fff}
+.negocios-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:980px;margin-top:36px}
+.nc{background:#fff;border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--border);transition:all .25s;cursor:pointer}
+.nc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(10,37,64,.08)}
+.nc-photo{height:150px;background:var(--ocean-pale);display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden}
+.nc-photo img{width:100%;height:100%;object-fit:cover}
+.nc-badge{position:absolute;top:10px;right:10px;background:#fff;border-radius:20px;padding:3px 9px;font-size:9px;font-weight:700;color:var(--ocean)}
+.nc-promo-flag{position:absolute;top:10px;left:10px;background:var(--orange);border-radius:20px;padding:3px 9px;font-size:9px;font-weight:700;color:#fff}
+.nc-body{padding:14px}
+.nc-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
+.nc-cat{font-size:11px;color:var(--muted);margin-bottom:8px}
+.nc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.nc-tag{font-size:9px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--ocean-pale);color:var(--ocean-mid)}
+.nc-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.wa-btn{width:100%;background:var(--wa);color:#fff;border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.wa-btn:hover{background:#1da851}
+.wa-note{font-size:9px;color:#aaa;text-align:center;margin-top:5px}
+
+/* CTA */
+.cta-section{padding:80px 40px;background:var(--ocean-deep);text-align:center}
+.cta-section h2{font-size:clamp(28px,4vw,44px);font-weight:700;color:#fff;letter-spacing:-1px;margin-bottom:12px}
+.cta-section p{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:16px}
+.precio-pill{display:inline-block;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:20px;padding:7px 20px;font-size:13px;font-weight:600;color:var(--orange);margin-bottom:32px}
+.btn-cta{background:var(--orange);color:#fff;border:none;border-radius:30px;padding:15px 36px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-cta:hover{background:var(--orange-deep);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--ocean-deep);border-top:1px solid rgba(255,255,255,.07);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:'Clash Display','Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600}
+.footer-logo .todo{color:var(--ocean)}
+.footer-logo .marchi{color:var(--orange)}
+.footer-txt{font-size:11px;color:rgba(255,255,255,.25)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;padding:32px;position:relative;animation:modalIn .22s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--bg);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.modal h2{font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+.tabs-login{display:flex;gap:4px;margin-bottom:22px;background:var(--bg);border-radius:10px;padding:3px}
+.tab-btn{flex:1;padding:7px;border:none;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s}
+.tab-btn.active{background:#fff;color:var(--ocean)}
+.fg{margin-bottom:14px}
+.fl{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;display:block;letter-spacing:.2px}
+.fi{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;color:var(--text);background:#fff;outline:none;transition:border-color .15s}
+.fi:focus{border-color:var(--ocean)}
+.fi::placeholder{color:#cbd5e1}
+textarea.fi{resize:vertical;min-height:72px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-submit{width:100%;background:var(--ocean);color:#fff;border:none;border-radius:10px;padding:12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .2s;margin-top:6px}
+.f-submit:hover{background:var(--ocean-mid)}
+.f-switch{font-size:12px;color:var(--muted);text-align:center;margin-top:13px}
+.f-switch a{color:var(--ocean);cursor:pointer}
+
+/* PANEL */
+.panel-overlay{display:none;position:fixed;inset:0;z-index:999;background:var(--bg)}
+.panel-overlay.open{display:block}
+.panel-nav{background:#fff;padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.panel-logo-txt{font-family:'Clash Display','Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600}
+.panel-logo-txt .todo{color:var(--ocean)}
+.panel-logo-txt .marchi{color:var(--orange)}
+.p-user{display:flex;align-items:center;gap:8px}
+.p-avatar{width:30px;height:30px;border-radius:50%;background:var(--ocean-pale);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ocean)}
+.p-uname{font-size:12px;color:var(--muted)}
+.p-logout{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);font-family:inherit}
+.panel-body{display:grid;grid-template-columns:200px 1fr;height:calc(100vh - 54px)}
+.p-sidebar{background:#fff;border-right:1px solid var(--border);padding:20px 0;overflow-y:auto}
+.p-slabel{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:0 16px;margin:16px 0 5px;display:block}
+.p-slabel:first-child{margin-top:0}
+.p-sitem{display:flex;align-items:center;gap:9px;padding:9px 16px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;border:none;background:transparent;width:100%;text-align:left;font-family:inherit;border-radius:0}
+.p-sitem:hover{background:var(--bg);color:var(--text)}
+.p-sitem.on{background:var(--orange-pale);color:var(--orange-deep);font-weight:700}
+.p-si{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.p-status{margin:12px;padding:10px 12px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0}
+.p-sdot{width:7px;height:7px;border-radius:50%;background:#22C55E;display:inline-block;margin-right:5px}
+.p-sst{font-size:10px;font-weight:700;color:#166534}
+.p-ssub{font-size:9px;color:#4ADE80;margin-top:2px}
+.p-main{overflow-y:auto;padding:28px 32px}
+.p-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:3px}
+.p-sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+.p-card{background:#fff;border-radius:var(--radius);padding:20px;border:1.5px solid var(--border);margin-bottom:16px}
+.p-ctitle{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.p-preview{background:var(--bg);border-radius:var(--radius);border:1.5px dashed var(--border);padding:16px;margin-bottom:16px}
+.p-prev-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.rubro-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ro{padding:8px 4px;border-radius:10px;border:1.5px solid var(--border);text-align:center;cursor:pointer;font-size:10px;font-weight:500;color:var(--muted);background:var(--bg);transition:all .15s}
+.ro:hover{border-color:var(--orange)}
+.ro.sel{background:var(--orange-pale);border-color:var(--orange);color:var(--orange-deep);font-weight:700}
+.ro-icon{font-size:16px;margin-bottom:2px}
+.b-save{background:var(--ocean);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .2s}
+.b-save:hover{background:var(--ocean-mid)}
+.b-cancel{background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;font-size:12px;font-family:inherit;cursor:pointer;margin-right:8px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.photo-slot{aspect-ratio:1;border-radius:10px;background:var(--bg);border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;overflow:hidden;font-size:10px;color:var(--muted);flex-direction:column;gap:3px}
+.photo-slot:hover{border-color:var(--orange);background:var(--orange-pale);color:var(--orange)}
+.photo-slot.filled{border:none}
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.vslot{aspect-ratio:16/9;border-radius:10px;background:var(--bg);border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:11px;color:var(--muted);flex-direction:column;gap:4px}
+.vslot:hover{border-color:var(--orange);color:var(--orange)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-c{background:var(--bg);border-radius:12px;padding:14px;text-align:center}
+.stat-n{font-size:24px;font-weight:800;color:var(--text)}
+.stat-l{font-size:10px;color:var(--muted);margin-top:2px}
+/* PROMOS en panel */
+.promo-list{display:flex;flex-direction:column;gap:12px}
+.promo-item{background:var(--bg);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;gap:14px;border:1.5px solid var(--border)}
+.pi-thumb{width:56px;height:56px;border-radius:10px;background:var(--orange-pale);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}
+.pi-thumb img{width:100%;height:100%;object-fit:cover}
+.pi-body{flex:1}
+.pi-title{font-size:13px;font-weight:700;color:var(--text)}
+.pi-disc{font-size:12px;color:var(--orange);font-weight:700}
+.pi-exp{font-size:10px;color:var(--muted)}
+.pi-actions{display:flex;gap:6px;flex-shrink:0}
+.pi-edit{font-size:11px;padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;color:var(--muted)}
+.pi-del{font-size:11px;padding:5px 12px;border-radius:8px;border:none;background:#FEE2E2;cursor:pointer;font-family:inherit;color:#DC2626}
+.btn-add-promo{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:14px;display:flex;align-items:center;gap:6px}
+/* modal promo */
+.promo-form-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
+.promo-form-overlay.open{display:flex}
+.promo-form{background:#fff;border-radius:20px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;padding:28px;position:relative;animation:modalIn .22s ease}
+.pf-thumb-area{width:100%;height:140px;border-radius:12px;background:var(--bg);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:14px;position:relative;overflow:hidden;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);transition:all .2s}
+.pf-thumb-area:hover{border-color:var(--orange);background:var(--orange-pale);color:var(--orange)}
+.pf-thumb-area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-thumb-area span{position:relative;z-index:1;background:rgba(0,0,0,.45);color:#fff;padding:4px 10px;border-radius:20px;font-size:11px}
+/* wa banner */
+.wa-banner{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.wa-b-title{font-size:11px;font-weight:700;color:#166534;margin-bottom:2px}
+.wa-b-sub{font-size:10px;color:#4ADE80}
+/* lightbox */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center}
+#lightbox img{max-width:92vw;max-height:92vh;border-radius:12px;object-fit:contain}
+#lb-close{position:fixed;top:18px;right:22px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:22px;cursor:pointer;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPanel(false)">
+    <div class="logo-mini">
+      <svg viewBox="0 0 44 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 18 C5 16,7 19,10 17 C13 15,15 18,18 16 C21 14,23 17,26 15 C29 13,31 16,34 14 C37 12,39 15,42 13" stroke="#2D9CDB" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="10" cy="17" r="2.5" fill="#F97316"/>
+        <circle cx="10" cy="17" r="1.2" fill="white"/>
+        <circle cx="18" cy="16" r="2.5" fill="#F97316"/>
+        <circle cx="18" cy="16" r="1.2" fill="white"/>
+        <circle cx="26" cy="15" r="2.5" fill="#F97316"/>
+        <circle cx="26" cy="15" r="1.2" fill="white"/>
+        <circle cx="34" cy="14" r="3" fill="#F97316"/>
+        <circle cx="34" cy="14" r="1.4" fill="white"/>
+        <circle cx="42" cy="13" r="2.5" fill="#F97316"/>
+        <circle cx="42" cy="13" r="1.2" fill="white"/>
+      </svg>
+    </div>
+    <div class="logo-word"><span class="todo">Todo</span> <span class="marchi">Marchi</span></div>
+  </a>
+  <div class="nav-r">
+    <a class="nav-link" href="#promos">Promos</a>
+    <a class="nav-link" href="#negocios">Negocios</a>
+    <button class="nav-cta" onclick="openModal('login')">Soy un negocio</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-zones">
+    <span class="zone-pill">Santa Clara del Mar</span>
+    <span class="zone-pill">Playa Dorada</span>
+    <span class="zone-pill">Frente Mar</span>
+    <span class="zone-pill main">Mar Chiquita</span>
+    <span class="zone-pill">Santa Elena</span>
+  </div>
+  <h1>Todo lo que<br>necesitás,<br><em>en un lugar</em></h1>
+  <p class="hero-sub">Negocios locales. Contacto directo.<br>Sin comisiones. Sin vueltas.</p>
+  <div class="hero-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Buscá un negocio o rubro...">
+    <button class="search-btn">Buscar</button>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 30 C240 60,480 0,720 30 C960 60,1200 0,1440 30 L1440 60 L0 60 Z" fill="#F8FAFC"/>
+  </svg>
+</section>
+
+<!-- PROMOS EXCLUSIVAS -->
+<section class="promos-section" id="promos">
+  <div class="section-eyebrow">🔥 Exclusivo Todo Marchi</div>
+  <h2 class="section-title clash">Promos de la semana</h2>
+  <p class="section-sub">Ofertas especiales que solo encontrás acá. Tocá y escribile directo al negocio.</p>
+  <div class="promos-grid">
+
+    <div class="promo-card">
+      <div class="promo-img" style="background:#FEF0E7">🧘</div>
+      <div class="promo-badge">50% OFF</div>
+      <div class="promo-exp">Vence 31 ene</div>
+      <div class="promo-body">
+        <div class="promo-biz">Zen Marino · Playa Dorada</div>
+        <div class="promo-title">Yoga 2 meses</div>
+        <div class="promo-desc">Clases de yoga frente al mar. Todos los niveles. Mañana y tarde.</div>
+        <div class="promo-footer">
+          <div class="promo-price">
+            <span class="promo-discount">50% OFF</span>
+            <span class="promo-original">$20.000/mes</span>
+          </div>
+          <button class="promo-wa" onclick="openPromoWA('5492254000004','Yoga 2 meses — 50% OFF en Zen Marino')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Quiero mi promo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-img" style="background:#E8F4FD">🎣</div>
+      <div class="promo-badge">3x2</div>
+      <div class="promo-body">
+        <div class="promo-biz">El Anzuelo · Frente Mar</div>
+        <div class="promo-title">Salidas de pesca 3x2</div>
+        <div class="promo-desc">Pagás 2 salidas y te regalamos la tercera. Equipo y carnada incluidos.</div>
+        <div class="promo-footer">
+          <div class="promo-price">
+            <span class="promo-discount">3x2</span>
+            <span class="promo-original">$15.000 c/u</span>
+          </div>
+          <button class="promo-wa" onclick="openPromoWA('5492254000003','Salidas de pesca 3x2 en El Anzuelo')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Quiero mi promo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-img" style="background:#EAF3DE">🏡</div>
+      <div class="promo-badge">30% OFF</div>
+      <div class="promo-exp">Temporada baja</div>
+      <div class="promo-body">
+        <div class="promo-biz">Cabañas Sol · Mar Chiquita</div>
+        <div class="promo-title">Semana completa</div>
+        <div class="promo-desc">Reservá 7 noches y llevate el 30% de descuento. Mascotas bienvenidas.</div>
+        <div class="promo-footer">
+          <div class="promo-price">
+            <span class="promo-discount">30% OFF</span>
+            <span class="promo-original">$80.000/sem</span>
+          </div>
+          <button class="promo-wa" onclick="openPromoWA('5492254000002','Semana completa 30% OFF en Cabañas Sol')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Quiero mi promo
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RUBROS -->
+<section class="rubros-section" id="rubros">
+  <div class="section-eyebrow">Explorá</div>
+  <h2 class="section-title clash">¿Qué estás buscando?</h2>
+  <div class="rubros-grid">
+    <a class="rubro-card" href="#negocios"><span class="ri">🍔</span><div class="rn">Gastronomía</div><div class="rc">12 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🏡</span><div class="rn">Alquileres</div><div class="rc">8 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🥬</span><div class="rn">Almacenes</div><div class="rc">6 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">💪</span><div class="rn">Bienestar</div><div class="rc">5 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">👕</span><div class="rn">Indumentaria</div><div class="rc">4 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">⛵</span><div class="rn">Turismo</div><div class="rc">7 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🎣</span><div class="rn">Pesca</div><div class="rc">3 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🔧</span><div class="rn">Servicios</div><div class="rc">5 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">☕</span><div class="rn">Cafeterías</div><div class="rc">4 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🏥</span><div class="rn">Salud</div><div class="rc">3 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🛹</span><div class="rn">Deporte</div><div class="rc">3 negocios</div></a>
+    <a class="rubro-card" href="#negocios"><span class="ri">🎉</span><div class="rn">Eventos</div><div class="rc">2 negocios</div></a>
+  </div>
+</section>
+
+<!-- NEGOCIOS -->
+<section class="negocios-section" id="negocios">
+  <div class="section-eyebrow">Negocios activos</div>
+  <h2 class="section-title clash">Destacados en la zona</h2>
+  <div class="negocios-grid">
+
+    <div class="nc">
+      <div class="nc-photo" style="background:#E8F4FD">🍔</div>
+      <div class="nc-promo-flag">Promo activa</div>
+      <div class="nc-body">
+        <div class="nc-name">La Marea</div>
+        <div class="nc-cat">Restaurante · Santa Clara del Mar</div>
+        <div class="nc-tags"><span class="nc-tag">Vista al mar</span><span class="nc-tag">Sin TACC</span></div>
+        <div class="nc-desc">Cocina de mar con ingredientes frescos. Especialidad en pescados y mariscos.</div>
+        <button class="wa-btn" onclick="openWA('5492254000001','La Marea')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Contactar por WhatsApp
+        </button>
+        <div class="wa-note">Directo · Sin intermediarios</div>
+      </div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-photo" style="background:#EAF3DE">🏡</div>
+      <div class="nc-promo-flag">Promo activa</div>
+      <div class="nc-body">
+        <div class="nc-name">Cabañas Sol</div>
+        <div class="nc-cat">Alquiler temporario · Mar Chiquita</div>
+        <div class="nc-tags"><span class="nc-tag">Frente playa</span><span class="nc-tag">Mascotas</span></div>
+        <div class="nc-desc">Cabañas equipadas a metros del mar. Para 2 a 6 personas.</div>
+        <button class="wa-btn" onclick="openWA('5492254000002','Cabañas Sol')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Contactar por WhatsApp
+        </button>
+        <div class="wa-note">Directo · Sin intermediarios</div>
+      </div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-photo" style="background:#FAEEDA">🎣</div>
+      <div class="nc-promo-flag">Promo activa</div>
+      <div class="nc-body">
+        <div class="nc-name">El Anzuelo</div>
+        <div class="nc-cat">Pesca deportiva · Frente Mar</div>
+        <div class="nc-tags"><span class="nc-tag">Alquiler equipo</span><span class="nc-tag">Guías</span></div>
+        <div class="nc-desc">Equipos de pesca, carnada y guías locales. Salidas al amanecer.</div>
+        <button class="wa-btn" onclick="openWA('5492254000003','El Anzuelo')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Contactar por WhatsApp
+        </button>
+        <div class="wa-note">Directo · Sin intermediarios</div>
+      </div>
+    </div>
+
+    <div class="nc">
+      <div class="nc-photo" style="background:#F3F0FE">💆</div>
+      <div class="nc-body">
+        <div class="nc-name">Zen Marino</div>
+        <div class="nc-cat">Masajes y spa · Playa Dorada</div>
+        <div class="nc-tags"><span class="nc-tag">Turnos</span><span class="nc-tag">A domicilio</span></div>
+        <div class="nc-desc">Masajes terapéuticos, piedras calientes y aromaterapia. Pedí turno.</div>
+        <button class="wa-btn" onclick="openWA('5492254000004','Zen Marino')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.533 5.862L0 24l6.282-1.511A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.576-.484-5.076-1.33l-.364-.214-3.73.897.933-3.62-.237-.376A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Contactar por WhatsApp
+        </button>
+        <div class="wa-note">Directo · Sin intermediarios</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="clash">¿Tenés un negocio<br>en la zona?</h2>
+  <p>Llegá a miles de turistas y vecinos sin pagar comisiones.</p>
+  <div class="precio-pill">3 meses gratis · Después USD 20 / mes</div><br>
+  <button class="btn-cta" onclick="openModal('register')">Sumar mi negocio gratis →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span class="todo">Todo</span> <span class="marchi">Marchi</span></div>
+  <div class="footer-txt">Santa Clara · Playa Dorada · Frente Mar · Mar Chiquita · Santa Elena</div>
+  <div class="footer-txt">© 2025</div>
+</footer>
+
+<!-- MODAL LOGIN/REGISTRO -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="tabs-login">
+      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Ingresar</button>
+      <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Registrarme</button>
+    </div>
+    <div id="formLogin">
+      <h2>Bienvenido de vuelta</h2>
+      <p class="modal-sub">Ingresá para gestionar tu negocio en Todo Marchi</p>
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" placeholder="tu@email.com"></div>
+      <div class="fg"><label class="fl">Contraseña</label><input type="password" class="fi" placeholder="••••••••"></div>
+      <button class="f-submit" onclick="enterPanel()">Entrar al panel</button>
+      <p class="f-switch"><a>Olvidé mi contraseña</a></p>
+    </div>
+    <div id="formRegister" style="display:none">
+      <h2>Sumar mi negocio</h2>
+      <p class="modal-sub">3 meses gratis — sin tarjeta requerida</p>
+      <div class="fg"><label class="fl">Nombre del negocio</label><input type="text" class="fi" placeholder="Ej: La Marea"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Tu nombre</label><input type="text" class="fi" placeholder="Juan"></div>
+        <div class="fg"><label class="fl">Apellido</label><input type="text" class="fi" placeholder="García"></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" placeholder="tu@email.com"></div>
+      <div class="fg"><label class="fl">Contraseña</label><input type="password" class="fi" placeholder="Mínimo 8 caracteres"></div>
+      <button class="f-submit" onclick="enterPanel()">Crear cuenta gratis</button>
+      <p class="f-switch">¿Ya tenés cuenta? <a onclick="switchTab('login')">Ingresá acá</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL AUSPICIANTE -->
+<div class="panel-overlay" id="panelOverlay">
+  <div class="panel-nav">
+    <a href="#" onclick="showPanel(false);return false;" style="text-decoration:none">
+      <span class="panel-logo-txt"><span class="todo">Todo</span> <span class="marchi">Marchi</span></span>
+    </a>
+    <div class="p-user">
+      <div class="p-avatar">LM</div>
+      <span class="p-uname">La Marea · lamareamar@gmail.com</span>
+      <button class="p-logout" onclick="showPanel(false)">Salir</button>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="p-sidebar">
+      <span class="p-slabel">Mi perfil</span>
+      <button class="p-sitem on" onclick="pTab(this,'tPerfil')"><span class="p-si">🏪</span>Mi negocio</button>
+      <button class="p-sitem" onclick="pTab(this,'tFotos')"><span class="p-si">📷</span>Fotos y videos</button>
+      <button class="p-sitem" onclick="pTab(this,'tContacto')"><span class="p-si">💬</span>Contacto</button>
+      <span class="p-slabel">Promos</span>
+      <button class="p-sitem" onclick="pTab(this,'tPromos')"><span class="p-si">🔥</span>Mis promos</button>
+      <span class="p-slabel">Métricas</span>
+      <button class="p-sitem" onclick="pTab(this,'tStats')"><span class="p-si">📊</span>Estadísticas</button>
+      <div class="p-status">
+        <div><span class="p-sdot"></span><span class="p-sst">Activo</span></div>
+        <div class="p-ssub">Plan gratis · 78 días restantes</div>
+      </div>
+    </div>
+    <div class="p-main">
+
+      <!-- MI NEGOCIO -->
+      <div id="tPerfil">
+        <div class="p-title">Mi negocio</div>
+        <div class="p-sub">Esto es lo que ven los clientes en la plataforma</div>
+        <div class="p-preview">
+          <div class="p-prev-label">Vista previa del cliente</div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:52px;height:52px;border-radius:10px;background:#E8F4FD;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🍔</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text)">La Marea</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:5px">Restaurante · Santa Clara del Mar</div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px"><span class="nc-tag">Vista al mar</span><span class="nc-tag">Sin TACC</span></div>
+              <button style="background:var(--wa);color:#fff;border:none;border-radius:7px;padding:5px 11px;font-size:10px;font-weight:600;font-family:inherit;cursor:pointer">💬 Contactar por WhatsApp</button>
+            </div>
+          </div>
+        </div>
+        <div class="p-card">
+          <div class="p-ctitle">📝 Información básica</div>
+          <div class="fg"><label class="fl">Nombre del negocio</label><input type="text" class="fi" value="La Marea"></div>
+          <div class="fg"><label class="fl">Descripción</label><textarea class="fi">Cocina de mar con ingredientes frescos. Especialidad en pescados y mariscos. Ideal para familias. Reservas por WhatsApp.</textarea></div>
+          <div class="frow">
+            <div class="fg"><label class="fl">Localidad</label>
+              <select class="fi"><option>Santa Clara del Mar</option><option>Playa Dorada</option><option>Frente Mar</option><option selected>Mar Chiquita</option><option>Santa Elena</option></select>
+            </div>
+            <div class="fg"><label class="fl">Dirección</label><input type="text" class="fi" value="Av. Costanera 240"></div>
+          </div>
+          <div class="fg"><label class="fl">Rubro</label>
+            <div class="rubro-sel">
+              <div class="ro sel"><div class="ro-icon">🍔</div>Gastronomía</div>
+              <div class="ro"><div class="ro-icon">🏡</div>Alquileres</div>
+              <div class="ro"><div class="ro-icon">🥬</div>Almacén</div>
+              <div class="ro"><div class="ro-icon">💪</div>Bienestar</div>
+              <div class="ro"><div class="ro-icon">👕</div>Ropa</div>
+              <div class="ro"><div class="ro-icon">🎣</div>Pesca</div>
+              <div class="ro"><div class="ro-icon">⛵</div>Turismo</div>
+              <div class="ro"><div class="ro-icon">🔧</div>Servicios</div>
+              <div class="ro"><div class="ro-icon">☕</div>Cafetería</div>
+            </div>
+          </div>
+          <div class="fg"><label class="fl">Tags (separados por coma)</label><input type="text" class="fi" value="Vista al mar, Sin TACC, Estacionamiento, Apto familias"></div>
+          <div style="display:flex;gap:8px"><button class="b-cancel">Cancelar</button><button class="b-save">Guardar cambios</button></div>
+        </div>
+      </div>
+
+      <!-- FOTOS Y VIDEOS -->
+      <div id="tFotos" style="display:none">
+        <div class="p-title">Fotos y videos</div>
+        <div class="p-sub">Subí hasta 6 fotos y 2 videos. La primera foto es la portada.</div>
+        <div class="p-card">
+          <div class="p-ctitle">📷 Fotos del negocio</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Hacé clic o arrastrá. JPG / PNG · Máx. 5 MB.</div>
+          <div class="photo-grid" id="photoGrid"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:14px" id="photoCount">0 de 6 fotos · La primera es la portada</div>
+          <div style="display:flex;align-items:center;gap:10px"><button class="b-save" onclick="saveMsg('photoSaveMsg')">Guardar fotos</button><span id="photoSaveMsg" style="font-size:11px;color:#22c55e;display:none">✓ Guardado</span></div>
+        </div>
+        <div class="p-card">
+          <div class="p-ctitle">🎥 Videos (opcional)</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px">MP4 · Máx. 50 MB · hasta 2 videos.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px" id="videoGrid"></div>
+          <div style="display:flex;align-items:center;gap:10px"><button class="b-save" onclick="saveMsg('videoSaveMsg')">Guardar videos</button><span id="videoSaveMsg" style="font-size:11px;color:#22c55e;display:none">✓ Guardado</span></div>
+        </div>
+        <div id="lightbox" onclick="if(event.target===this)closeLB()"><img id="lbImg"><button id="lb-close" onclick="closeLB()">✕</button></div>
+      </div>
+
+      <!-- CONTACTO -->
+      <div id="tContacto" style="display:none">
+        <div class="p-title">Contacto</div>
+        <div class="p-sub">El botón de WhatsApp de tu perfil apunta a este número</div>
+        <div class="p-card">
+          <div class="p-ctitle">💬 WhatsApp</div>
+          <div class="fg"><label class="fl">Número (con código de país)</label><input type="tel" class="fi" value="+54 9 2254 123456"></div>
+          <div class="wa-banner"><div class="wa-b-title">✓ Así llega el cliente</div><div class="wa-b-sub">Toca el botón → abre chat directo a tu número</div></div>
+          <div class="fg"><label class="fl">Horario de atención (opcional)</label><input type="text" class="fi" value="Todos los días 12 a 23 hs"></div>
+          <div class="fg"><label class="fl">Instagram (opcional)</label><input type="text" class="fi" value="@lamarea.marchi"></div>
+          <div style="display:flex;gap:8px"><button class="b-cancel">Cancelar</button><button class="b-save">Guardar</button></div>
+        </div>
+      </div>
+
+      <!-- PROMOS -->
+      <div id="tPromos" style="display:none">
+        <div class="p-title">Mis promos</div>
+        <div class="p-sub">Podés tener hasta 3 promos activas. Al menos una es obligatoria.</div>
+
+        <div style="background:var(--orange-pale);border:1.5px solid #FED7AA;border-radius:var(--radius);padding:14px 16px;margin-bottom:20px;display:flex;align-items:flex-start;gap:10px">
+          <span style="font-size:18px">💡</span>
+          <div style="font-size:12px;color:#92400E;line-height:1.6">
+            <strong>¿Por qué las promos son clave?</strong><br>
+            Las promos aparecen en la sección principal de la página y en tu perfil. Son lo primero que ve el cliente. Cuanto mejor sea tu promo, más contactos recibís.
+          </div>
+        </div>
+
+        <div class="promo-list" id="promoList"></div>
+        <button class="btn-add-promo" id="btnAddPromo" onclick="openPromoForm()">
+          <span style="font-size:16px">＋</span> Agregar promo
+        </button>
+      </div>
+
+      <!-- STATS -->
+      <div id="tStats" style="display:none">
+        <div class="p-title">Estadísticas</div>
+        <div class="p-sub">Últimos 30 días</div>
+        <div class="stats-grid">
+          <div class="stat-c"><div class="stat-n">247</div><div class="stat-l">Visitas al perfil</div></div>
+          <div class="stat-c"><div class="stat-n">38</div><div class="stat-l">Clics en WhatsApp</div></div>
+          <div class="stat-c"><div class="stat-n">15%</div><div class="stat-l">Tasa de contacto</div></div>
+        </div>
+        <div class="p-card">
+          <div class="p-ctitle">📈 Resumen</div>
+          <div style="font-size:13px;color:var(--muted);line-height:2">
+            Tu perfil tuvo <strong style="color:var(--text)">247 visitas</strong> este mes.<br>
+            <strong style="color:var(--text)">38 personas</strong> te contactaron por WhatsApp.<br>
+            Apareciste en <strong style="color:var(--text)">12 búsquedas</strong> en la plataforma.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FORM NUEVA PROMO -->
+<div class="promo-form-overlay" id="promoFormOverlay" onclick="closePromoFormOutside(event)">
+  <div class="promo-form" id="promoFormBox">
+    <button class="modal-close" onclick="closePromoForm()">✕</button>
+    <h2 style="margin-bottom:4px">Nueva promo</h2>
+    <p class="modal-sub">Esta promo aparece en la página principal y en tu perfil</p>
+
+    <div class="pf-thumb-area" id="promoThumbArea" onclick="triggerPromoImg()">
+      <span style="font-size:24px">📸</span>
+      <span style="font-size:12px;color:var(--muted)">Tocá para subir una foto de la promo</span>
+      <input type="file" id="promoImgInput" accept="image/*" style="display:none" onchange="loadPromoImg(event)">
+    </div>
+
+    <div class="fg"><label class="fl">Título de la promo</label><input type="text" class="fi" id="promoTitle" placeholder="Ej: Yoga 2 meses, Semana completa..."></div>
+    <div class="fg"><label class="fl">Descripción breve (opcional)</label><textarea class="fi" id="promoDesc" placeholder="Contá de qué se trata la promo en pocas palabras..." style="min-height:60px"></textarea></div>
+    <div class="frow">
+      <div class="fg">
+        <label class="fl">Descuento / oferta</label>
+        <input type="text" class="fi" id="promoDiscount" placeholder="Ej: 50% OFF, 3x2, $5.000...">
+      </div>
+      <div class="fg">
+        <label class="fl">Precio original (opcional)</label>
+        <input type="text" class="fi" id="promoOriginal" placeholder="Ej: $20.000/mes">
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Vencimiento (opcional)</label>
+      <input type="date" class="fi" id="promoExp">
+    </div>
+
+    <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:10px 12px;margin-bottom:16px">
+      <div style="font-size:11px;font-weight:700;color:#166534;margin-bottom:2px">💬 Mensaje que recibe el negocio</div>
+      <div style="font-size:11px;color:#15803D" id="promoMsgPreview">→ "Hola! Vi la promo en Todo Marchi y quiero más info."</div>
+    </div>
+
+    <button class="f-submit" style="background:var(--orange)" onclick="savePromo()">Publicar promo</button>
+  </div>
+</div>
+
+<script>
+// ── MODAL ──
+function openModal(t){document.getElementById('modalOverlay').classList.add('open');switchTab(t||'login')}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+function switchTab(t){
+  document.getElementById('formLogin').style.display=t==='login'?'block':'none';
+  document.getElementById('formRegister').style.display=t==='register'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('active',t==='login');
+  document.getElementById('tabRegister').classList.toggle('active',t==='register');
+}
+function enterPanel(){closeModal();showPanel(true)}
+function showPanel(s){document.getElementById('panelOverlay').classList.toggle('open',s);document.body.style.overflow=s?'hidden':''}
+
+// ── PANEL TABS ──
+function pTab(btn,id){
+  document.querySelectorAll('.p-sitem').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.p-main>div').forEach(d=>d.style.display='none');
+  document.getElementById(id).style.display='block';
+  if(id==='tFotos')initMedia();
+  if(id==='tPromos')renderPromos();
+}
+
+// ── WA ──
+function openWA(n,name){
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hola! Te contacto desde Todo Marchi — '+name),'_blank');
+}
+function openPromoWA(n,promo){
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hola! Vi la promo en Todo Marchi: '+promo+'. ¡Quiero aprovecharla!'),'_blank');
+}
+
+// ── RUBRO SEL ──
+document.querySelectorAll('.ro').forEach(el=>{
+  el.addEventListener('click',()=>{document.querySelectorAll('.ro').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')});
+});
+
+// ── FOTOS/VIDEOS ──
+const photos=new Array(6).fill(null),videos=new Array(2).fill(null);
+let mediaInit=false;
+function initMedia(){
+  if(mediaInit)return;mediaInit=true;buildPhotos();buildVideos();
+}
+function buildPhotos(){
+  const g=document.getElementById('photoGrid');g.innerHTML='';
+  photos.forEach((img,i)=>{
+    const s=document.createElement('div');s.className='photo-slot'+(img?' filled':'');
+    s.style.position='relative';
+    if(img){
+      s.style.padding='0';
+      const im=document.createElement('img');im.src=img;im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:10px;cursor:pointer';
+      im.onclick=e=>{e.stopPropagation();openLB(img)};
+      const d=document.createElement('button');
+      d.innerHTML='✕';d.style.cssText='position:absolute;top:4px;right:4px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+      d.onclick=e=>{e.stopPropagation();photos[i]=null;buildPhotos()};
+      s.append(im,d);
+      if(i===0){const b=document.createElement('span');b.textContent='Portada';b.style.cssText='position:absolute;bottom:4px;left:4px;background:rgba(27,108,168,.8);color:#fff;font-size:8px;padding:2px 6px;border-radius:8px;font-family:inherit;font-weight:700';s.appendChild(b)}
+    }else{
+      const p=document.createElement('div');p.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none';
+      p.innerHTML='<span style="font-size:18px;color:#cbd5e1">＋</span><span style="font-size:9px;color:#94a3b8">'+(i===0?'Portada':'Foto '+(i+1))+'</span>';
+      s.appendChild(p);s.onclick=()=>triggerPhoto(i);setupDrop(s,i,'photo');
+    }
+    g.appendChild(s);
+  });
+  document.getElementById('photoCount').textContent=photos.filter(Boolean).length+' de 6 fotos · La primera es la portada';
+}
+function buildVideos(){
+  const g=document.getElementById('videoGrid');g.innerHTML='';
+  videos.forEach((v,i)=>{
+    const s=document.createElement('div');s.className='vslot';s.style.position='relative';s.style.overflow='hidden';
+    if(v){
+      const ve=document.createElement('video');ve.src=v;ve.controls=true;ve.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:10px;';
+      const d=document.createElement('button');d.innerHTML='✕';d.style.cssText='position:absolute;top:4px;right:4px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:10px;cursor:pointer;z-index:2;';
+      d.onclick=()=>{videos[i]=null;buildVideos()};s.append(ve,d);
+    }else{
+      s.innerHTML='<span style="font-size:20px">🎥</span><span>Video '+(i+1)+'</span><span style="font-size:9px;opacity:.6">MP4 · Máx 50MB</span>';
+      s.onclick=()=>triggerVideo(i);setupDrop(s,i,'video');
+    }
+    g.appendChild(s);
+  });
+}
+function triggerPhoto(i){const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){alert('Máx 5MB');return}const r=new FileReader();r.onload=ev=>{photos[i]=ev.target.result;buildPhotos()};r.readAsDataURL(f)};inp.click()}
+function triggerVideo(i){const inp=document.createElement('input');inp.type='file';inp.accept='video/mp4,video/quicktime,video/webm';inp.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>50*1024*1024){alert('Máx 50MB');return}videos[i]=URL.createObjectURL(f);buildVideos()};inp.click()}
+function setupDrop(s,i,type){
+  s.addEventListener('dragover',e=>{e.preventDefault();s.style.borderColor='#F97316'});
+  s.addEventListener('dragleave',()=>s.style.borderColor='');
+  s.addEventListener('drop',e=>{
+    e.preventDefault();s.style.borderColor='';const f=e.dataTransfer.files[0];if(!f)return;
+    if(type==='photo'){if(!f.type.match(/image\//)){alert('Solo imágenes');return}const r=new FileReader();r.onload=ev=>{photos[i]=ev.target.result;buildPhotos()};r.readAsDataURL(f)}
+    else{if(!f.type.match(/video\//)){alert('Solo video MP4');return}videos[i]=URL.createObjectURL(f);buildVideos()}
+  });
+}
+function openLB(src){const lb=document.getElementById('lightbox');document.getElementById('lbImg').src=src;lb.style.display='flex'}
+function closeLB(){document.getElementById('lightbox').style.display='none'}
+function saveMsg(id){const n=photos.filter(Boolean).length;if(id==='photoSaveMsg'&&n===0){alert('Subí al menos una foto');return}const el=document.getElementById(id);el.style.display='inline';setTimeout(()=>el.style.display='none',3000)}
+
+// ── PROMOS ──
+let promos=[];
+let editingIdx=-1;
+let promoImgData=null;
+
+function renderPromos(){
+  const list=document.getElementById('promoList');
+  list.innerHTML='';
+  if(promos.length===0){
+    list.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;background:var(--bg);border-radius:var(--radius);border:1.5px dashed var(--border)">Todavía no tenés promos activas.<br><span style="font-size:11px">Agregá al menos una para aparecer en la página.</span></div>';
+  }
+  promos.forEach((p,i)=>{
+    const item=document.createElement('div');item.className='promo-item';
+    item.innerHTML=`
+      <div class="pi-thumb">${p.img?`<img src="${p.img}">`:'🎁'}</div>
+      <div class="pi-body">
+        <div class="pi-title">${p.title||'Sin título'}</div>
+        <div class="pi-disc">${p.discount||''}</div>
+        <div class="pi-exp">${p.exp?'Vence: '+p.exp:'Sin vencimiento'}</div>
+      </div>
+      <div class="pi-actions">
+        <button class="pi-edit" onclick="editPromo(${i})">Editar</button>
+        <button class="pi-del" onclick="deletePromo(${i})">Borrar</button>
+      </div>`;
+    list.appendChild(item);
+  });
+  document.getElementById('btnAddPromo').style.display=promos.length>=3?'none':'flex';
+}
+
+function openPromoForm(idx){
+  editingIdx=idx!==undefined?idx:-1;promoImgData=null;
+  const f=document.getElementById('promoFormOverlay');
+  if(editingIdx>=0){
+    const p=promos[editingIdx];
+    document.getElementById('promoTitle').value=p.title||'';
+    document.getElementById('promoDesc').value=p.desc||'';
+    document.getElementById('promoDiscount').value=p.discount||'';
+    document.getElementById('promoOriginal').value=p.original||'';
+    document.getElementById('promoExp').value=p.exp||'';
+    promoImgData=p.img||null;
+    updatePromoThumb();
+  }else{
+    document.getElementById('promoTitle').value='';document.getElementById('promoDesc').value='';
+    document.getElementById('promoDiscount').value='';document.getElementById('promoOriginal').value='';
+    document.getElementById('promoExp').value='';updatePromoThumb();
+  }
+  updatePromoMsg();
+  f.classList.add('open');
+}
+function closePromoForm(){document.getElementById('promoFormOverlay').classList.remove('open')}
+function closePromoFormOutside(e){if(e.target===document.getElementById('promoFormOverlay'))closePromoForm()}
+
+function editPromo(i){openPromoForm(i)}
+function deletePromo(i){if(confirm('¿Borrar esta promo?')){promos.splice(i,1);renderPromos()}}
+
+function triggerPromoImg(){document.getElementById('promoImgInput').click()}
+function loadPromoImg(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{promoImgData=ev.target.result;updatePromoThumb()};r.readAsDataURL(f)}
+function updatePromoThumb(){
+  const a=document.getElementById('promoThumbArea');
+  if(promoImgData){a.innerHTML=`<img src="${promoImgData}"><span>Cambiar foto</span><input type="file" id="promoImgInput" accept="image/*" style="display:none" onchange="loadPromoImg(event)">`}
+  else{a.innerHTML='<span style="font-size:24px">📸</span><span style="font-size:12px;color:var(--muted)">Tocá para subir una foto de la promo</span><input type="file" id="promoImgInput" accept="image/*" style="display:none" onchange="loadPromoImg(event)">'}
+}
+function updatePromoMsg(){
+  const t=document.getElementById('promoTitle').value||'esta promo';
+  const d=document.getElementById('promoDiscount').value;
+  document.getElementById('promoMsgPreview').textContent='→ "Hola! Vi la promo en Todo Marchi: '+t+(d?' — '+d:'')+'. ¡Quiero aprovecharla!"';
+}
+document.addEventListener('input',e=>{if(['promoTitle','promoDiscount'].includes(e.target.id))updatePromoMsg()});
+
+function savePromo(){
+  const t=document.getElementById('promoTitle').value.trim();
+  const d=document.getElementById('promoDiscount').value.trim();
+  if(!t){alert('El título es obligatorio');return}
+  if(!d){alert('El descuento es obligatorio');return}
+  const promo={title:t,desc:document.getElementById('promoDesc').value.trim(),discount:d,original:document.getElementById('promoOriginal').value.trim(),exp:document.getElementById('promoExp').value,img:promoImgData};
+  if(editingIdx>=0)promos[editingIdx]=promo;else promos.push(promo);
+  closePromoForm();renderPromos();
+}
+</script>
+</body>
+</html>
